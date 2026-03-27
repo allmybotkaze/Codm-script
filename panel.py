@@ -15,8 +15,8 @@ CORS(app)
 # CONSTANTS
 # ======================
 TOKEN_EXPIRY = 20      # seconds for token expiry
-COOLDOWN = 120           # anti-spam cooldown
-KEY_LIMIT = 120         # seconds before same IP can generate another key
+COOLDOWN = 43200           # anti-spam cooldown
+KEY_LIMIT = 43200         # seconds before same IP can generate another key
 DATA_FILE = "database.json"
 
 TELEGRAM_BOT_TOKEN = os.getenv("BOT_TOKEN")
@@ -158,7 +158,7 @@ def getkey():
         if wait > 0:
             return jsonify({
                 "status": "wait",
-                "message": f"Please wait {wait}s before generating again"
+                "message": f"Bypass detected! Try again in 12 hours"
             }), 403
 
     # ======================
